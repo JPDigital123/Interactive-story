@@ -1,0 +1,58 @@
+# Welcome the player
+print("\njp------ Escape the Castle ------")
+print("Welcome, adventurer!")
+
+# Get info
+player_name = input("What is your name? ")
+player_class = input("Choose your class ")
+player_age = int(input("How old are you? "))
+
+# Set starting values
+player_health = 100
+gold = 20
+key = False
+inventory = []
+
+# Display the character profiles
+print(f"\n------ Your Character Profile ------")
+print(f"Name: {player_name}")
+print(f"Class: {player_class}")
+print(f"Age: {player_age}")
+print(f"Health: {player_health}")
+print(f"Starting Gold: {gold}")
+print(f"Key: {key}")
+print(f"Inventory: {inventory}")
+
+# Begin the story
+print(f"\n{player_name}, you find yourself trapped in a dark and mysterious castle. Your goal is to escape, but beware of the dangers that lie ahead.")
+print("you can see a door, a window and an old bed")
+
+choice = input("What do you want to investigate? (door/window/bed): ").strip().lower()
+
+if choice == "door":
+    print("You approach the door and find that it is locked. You need a key to open it.")
+elif choice == "window":
+    print("You look out the window but it is too small to crawl through")
+elif choice == "bed":
+    print("You check under the bed and find a small key! You pick it up.")
+    inventory.append("Small Key")
+    key = True
+else:
+    print("You decide to stay where you are")
+
+# SCENE 2: THE CORRIDOR
+
+choice = input("You enter a long, dark corridor and notice an old wooden cabinet. You approach it but do you open it? (yes/no): ").strip().lower()
+
+if choice == "yes":
+    print("You open the cabinet and find a rusty dagger. You pick it up and add it to your inventory.")
+    inventory.append("Rusty Dagger")
+else:
+    print("You decide not to open the cabinet.")
+
+print(f"\nYour inventory: {inventory}")
+
+if "Rusty Dagger" in inventory:
+    print("You can now defend yourself!")
+else:
+    print("You have no weapon to defend yourself yet.")
