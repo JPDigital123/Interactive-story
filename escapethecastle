@@ -1,65 +1,165 @@
-# Welcome the player
-print("\n------ Escape the Castle ------")
-print("Welcome, adventurer!")
+def introduction():
+    print("\n------ Escape the Castle ------")
+    print("Welcome, adventurer!")
 
-# Get info
-player_name = input("What is your name? ")
-player_class = input("Choose your class ")
-player_age = int(input("How old are you? "))
+    player_name = input("What is your name? ")
+    player_class = input("Choose your class (Warrior, Mage, Rogue): ").strip().capitalize()
+    player_age = int(input("How old are you? "))
 
-# Set starting values
-player_health = 100
-gold = 20
-inventory = []
+    player_health = 100
+    gold = 20
+    inventory = []
 
-# Display the character profiles
-print(f"\n------ Your Character Profile ------")
-print(f"Name: {player_name}")
-print(f"Class: {player_class}")
-print(f"Age: {player_age}")
-print(f"Health: {player_health}")
-print(f"Starting Gold: {gold}")
-print(f"Inventory: {inventory}")
+    print("\n------ Your Character Profile ------")
+    print(f"Name: {player_name}")
+    print(f"Class: {player_class}")
+    print(f"Age: {player_age}")
+    print(f"Health: {player_health}")
+    print(f"Starting Gold: {gold}")
+    print(f"Inventory: {inventory}")
 
-# Begin the story
+    return player_name, player_class, player_age, player_health, gold, inventory
 
-def cell():
 
-    print(f"\n{player_name}, you find yourself trapped in a dark and mysterious castle. Your goal is to escape, but beware of the dangers that lie ahead.")
-    print("you can see a door, a window and an old bed")
+def cell(player_name, inventory):
+    print(
+        f"\n{player_name}, you find yourself trapped in a dark and mysterious "
+        "castle. Your goal is to escape, but beware of the dangers ahead."
+    )
+    print("You can see a door, a window, and an old bed.")
 
     key = False
 
-    while key == False:
-
-        choice = input("What do you want to investigate? (door/window/bed): ").strip().lower()
+    while not key:
+        choice = input(
+            "What do you want to investigate? (door/window/bed): "
+        ).strip().lower()
 
         if choice == "door":
-            print("You approach the door and find that it is locked. You need a key to open it.")
+            print("The door is locked. You need a key to open it.")
         elif choice == "window":
-            print("You look out the window but it is too small to crawl through")
+            print("The window is too small to crawl through.")
         elif choice == "bed":
-            print("You check under the bed and find a small key! You pick it up.")
+            print("Under the bed, you find a small key!")
             inventory.append("Small Key")
             key = True
         else:
-            print("You decide to stay where you are")
+            print("Choose door, window, or bed.")
 
-cell()
+    return inventory
 
-    # SCENE 2: THE CORRIDOR
 
-choice = input("You enter a long, dark corridor and notice an old wooden cabinet. You approach it but do you open it? (yes/no): ").strip().lower()
+def corridor(player_health, inventory):
+    choice = input(
+        "\nYou enter a dark corridor and see an old wooden cabinet. "
+        "Do you open it? (yes/no): "
+    ).strip().lower()
 
-if choice == "yes":
-    print("You open the cabinet and find a rusty dagger. You pick it up and add it to your inventory.")
-    inventory.append("Rusty Dagger")
-else:
-    print("You decide not to open the cabinet.")
+    if choice == "yes":
+        print("Inside, you find a rusty dagger and add it to your inventory.")
+        inventory.append("Rusty Dagger")
+    else:
+        print("You decide not to open the cabinet.")
 
-print(f"\nYour inventory: {inventory}")
+    print(f"\nYour inventory: {inventory}")
 
-if "Rusty Dagger" in inventory:
-    print("You can now defend yourself!")
-else:
-    print("You have no weapon to defend yourself yet.")
+    if "Rusty Dagger" in inventory:
+        print("You can now defend yourself!")
+    else:
+        print("You have no weapon to defend yourself yet.")
+
+    creature_list = ["Guard", "Ghost", "Rat"]
+
+    unexpected_event = input(
+        "You hear a noise behind you. Do you investigate? (yes/no): "
+    ).strip().lower()
+
+    if unexpected_event == "yes":
+        creature = creature_list[1]
+        print(f"You turn around and see a shadowy figure: a {creature}!")
+
+        action = input("Do you want to fight or run? (fight/run): ").strip().lower()
+
+        if action == "fight":
+            if "Rusty Dagger" in inventory:
+                print(f"You fight the {creature} with your dagger and defeat it!")
+            else:
+                print(f"You have no weapon! The {creature} overpowers you.")
+                player_health -= 20
+                print(f"Your health is now {player_health}.")
+        else:
+            print(f"You run from the {creature} and find a safe place to hide.")
+
+    return player_health, inventory
+
+
+def library(inventory):
+    print("\nYou wander into an old, dusty library. The shelves whisper as you enter.")
+    found_hint = False
+
+    while not found_hint:
+        choice = input(
+            "Search the shelves, read the glowing book, or leave? "
+        ).strip().lower()
+
+        if choice == "search":
+            print("The books shuffle around, and the shelves seem to move!")
+        elif choice == "read":
+            print(
+                "The book reveals the passcode 'Dragon123'. "
+                "You add the hint to your inventory."
+            )
+            inventory.append("Secret Hint")
+            found_hint = True
+        elif choice == "leave":
+            print("You leave the library without the hint.")
+            break
+        else:
+            print("Try 'search', 'read', or 'leave'.")
+
+    return inventory
+
+
+def castle_gate(player_health, inventory):
+    print("\nYou reach the castle gate. The warrior demands a passcode.")
+
+    if "Secret Hint" not in inventory:
+        print("You don't know the passcode. The warrior blocks your path.")
+        return player_health
+
+    attempts = 0
+
+    while attempts < 3:
+        passcode = input("What is the secret passcode? ").strip()
+
+        if passcode == "Dragon123":
+            print("The warrior opens the gate, allowing you to escape!")
+            print("VICTORY!")
+            return player_health
+
+        attempts += 1
+        if attempts < 3:
+            print(f"Wrong passcode. You have {3 - attempts} tries left.")
+
+    print("The warrior attacks. Your health drops to 0.")
+    return 0
+
+
+def play_game():
+    (
+        player_name,
+        player_class,
+        player_age,
+        player_health,
+        gold,
+        inventory,
+    ) = introduction()
+
+    inventory = cell(player_name, inventory)
+    player_health, inventory = corridor(player_health, inventory)
+    inventory = library(inventory)
+    player_health = castle_gate(player_health, inventory)
+
+
+if __name__ == "__main__":
+    play_game()
