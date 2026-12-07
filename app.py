@@ -52,6 +52,7 @@ elif st.session_state.scene == "cell":
         if "Small Key" not in st.session_state.inventory:
             st.session_state.inventory.append("Small Key")
             st.session_state.result = "You found a small key under the bed!"
+            st.rerun()
         else:
             st.session_state.result = "You've already taken the key from under the bed."
 
@@ -63,3 +64,21 @@ elif st.session_state.scene == "cell":
             st.session_state.scene = "Corridor"
             st.session_state.result = ""
             st.rerun()
+
+#Corridor Scene
+elif st.session_state.scene == "Corridor":
+    st.subheader("The Corridor")
+    st.write("You enter a long dark corridor and see an old wooden cabinet")
+
+    if st.button("Open the cabinet"):
+        if "Rusty Dagger" not in st.session_state.inventory:
+            st.session_state.inventory.append("Rusty Dagger")
+            st.session_state.result = "You found a Rusty Dagger"
+            st.rerun()
+    else:
+        st.session_state.result = "The cabinet is empty"
+    if st.button("Leave the cabinet"):
+        st.session_state.result = "You decide to leave the cabinet alone"
+
+    if st.session_state.result:
+        st.info(st.session_state.result)
